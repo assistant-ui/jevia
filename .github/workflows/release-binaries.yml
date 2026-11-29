@@ -92,6 +92,7 @@ jobs:
             jevia-${{ env.RELEASE_TAG }}-${{ matrix.target }}${{ matrix.asset_suffix }}
             jevia-${{ env.RELEASE_TAG }}-${{ matrix.target }}${{ matrix.asset_suffix }}.sha256
           if-no-files-found: error
+          retention-days: 1
 
   publish:
     name: Upload release assets
