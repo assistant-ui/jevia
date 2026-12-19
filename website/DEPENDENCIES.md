@@ -39,6 +39,10 @@ affected version lines, leaving H3 1.x and the bundled Vite 8 build unchanged.
 | `fast-uri` 3.x | 3.1.9 | Fix GHSA-xhq7-xmqj-769h, GHSA-333x-w4r6-6crp and related fast-uri advisories |
 | `satori` | 0.33.5 | Fix the satori <0.33.5 advisory; `@vercel/og@0.11.1` pins 0.25.0 |
 | `fflate` 0.7.x | 0.7.5 | Fix GHSA-px8p-9vwx-vf98 (reached through satori) |
+| `vite` 8.3.x below 8.3.7 | 8.3.8 | Fix GHSA-p4f5-76q4-ffq7; Farm core pins 8.3.4 |
+| `glob` 9.x to 14.0.5 | 14.0.9 | Fix GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g (TypeORM, reached through Farm's ORM runtime) |
+| `minimatch` 7.x to 11.0.7 | 11.0.12 (glob 14.0.9 selects 11.0.18) | Fix GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4 |
+| `mongodb` below 7.9.0 | 7.10.0 | Fix GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm and GHSA-c5cf-gf4q-92vj. Farm's ORM adapters only peer on `mongodb` ^6, so pnpm no longer installs it; the site uses no database |
 
 Review these overrides when upgrading Farm; remove them only when the upstream
 dependency graph selects safe versions without them. Keep the frozen lockfile
